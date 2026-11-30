@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IspPartnershipController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -17,3 +18,5 @@ Route::get('/berita/{slug}', [ArticleController::class, 'show'])->name('berita.s
 
 Route::view('/tentang', 'pages.tentang')->name('tentang');
 Route::view('/layanan', 'pages.layanan')->name('layanan');
+
+Route::get('/kerja-sama-isp', IspPartnershipController::class)->name('kerja-sama-isp');
