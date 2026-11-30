@@ -14,3 +14,6 @@ Route::get('/_styleguide', function () {
 
 Route::get('/berita', [ArticleController::class, 'index'])->name('berita.index');
 Route::get('/berita/{slug}', [ArticleController::class, 'show'])->name('berita.show');
+
+Route::view('/tentang', 'pages.tentang')->name('tentang');
+Route::view('/layanan', 'pages.layanan')->name('layanan');
