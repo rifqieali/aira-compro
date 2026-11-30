@@ -1,6 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Article;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
 /*
@@ -15,7 +16,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(LazilyRefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -44,7 +45,14 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Every public URL of the site, including one published article.
+ *
+ * @return array<int, string>
+ */
+function publicPages(): array
 {
-    // ..
+    $article = Article::factory()->create(['title' => 'Artikel Uji', 'excerpt' => 'Ringkasan artikel uji.']);
+
+    return ['/', '/tentang', '/layanan', '/kerja-sama-isp', '/pengajuan', '/pengajuan?jenis=warga', '/berita', '/berita/'.$article->slug];
 }
