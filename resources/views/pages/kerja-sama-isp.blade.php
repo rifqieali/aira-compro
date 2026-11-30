@@ -63,7 +63,9 @@
             @else
                 <div class="mt-6 flex flex-col gap-1 rounded-card border border-warning bg-warning-soft p-4 text-sm font-semibold text-warning sm:flex-row sm:justify-between sm:gap-4">
                     <p>{{ $settings->disclaimer_label }}. {{ $settings->tax_notice }}</p>
-                    <p class="shrink-0 text-ink">Berlaku per {{ $settings->effective_date_label }}</p>
+                    @if (filled($settings->effective_date_label))
+                        <p class="shrink-0 text-ink">Berlaku per {{ $settings->effective_date_label }}</p>
+                    @endif
                 </div>
 
                 @if ($packages->isEmpty())

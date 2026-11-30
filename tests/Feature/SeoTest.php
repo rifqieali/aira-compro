@@ -3,13 +3,6 @@
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 
-function publicPages(): array
-{
-    $article = Article::factory()->create(['title' => 'Artikel Uji', 'excerpt' => 'Ringkasan artikel uji.']);
-
-    return ['/', '/tentang', '/layanan', '/kerja-sama-isp', '/pengajuan', '/berita', '/berita/'.$article->slug];
-}
-
 function metaDescription(string $html): string
 {
     preg_match('/<meta name="description" content="([^"]*)"/', $html, $matches);
@@ -27,7 +20,7 @@ it('gives every public page a branded title and a meta description', function ()
 });
 
 it('gives every public page its own meta description', function () {
-    $descriptions = array_map(fn (string $path) => metaDescription($this->get($path)->getContent()), publicPages());
+    $descriptions = array_map(fn (string $path) => metaDescription($this->get($path)->getContent()), array_filter(publicPages(), fn (string $path) => ! str_contains($path, '?')));
 
     expect(array_unique($descriptions))->toHaveCount(count($descriptions));
 });

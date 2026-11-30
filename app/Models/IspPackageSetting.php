@@ -18,6 +18,8 @@ class IspPackageSetting extends Model
      */
     public static function current(): self
     {
-        return static::query()->firstOrCreate(['id' => 1]);
+        $settings = static::query()->firstOrCreate(['id' => 1]);
+
+        return $settings->wasRecentlyCreated ? $settings->refresh() : $settings;
     }
 }

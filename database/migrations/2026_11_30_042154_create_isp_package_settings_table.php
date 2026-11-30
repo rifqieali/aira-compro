@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('isp_package_settings', function (Blueprint $table) {
             $table->id();
-            $table->string('disclaimer_label')->default('');
-            $table->string('tax_notice')->default('');
+            $table->string('disclaimer_label')->default('Contoh paket kerja sama ASA dan THC');
+            $table->string('tax_notice')->default('Harga belum termasuk PPN 11%, dapat disesuaikan sewaktu-waktu.');
             $table->string('effective_date_label')->default('');
-            $table->string('service_area_text')->default('');
+            $table->string('service_area_text')->default('Kecamatan Banjarsari, Kabupaten Lebak, Banten');
             $table->timestamps();
         });
     }

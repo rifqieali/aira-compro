@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Article;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +45,14 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Every public URL of the site, including one published article.
+ *
+ * @return array<int, string>
+ */
+function publicPages(): array
 {
-    // ..
+    $article = Article::factory()->create(['title' => 'Artikel Uji', 'excerpt' => 'Ringkasan artikel uji.']);
+
+    return ['/', '/tentang', '/layanan', '/kerja-sama-isp', '/pengajuan', '/pengajuan?jenis=warga', '/berita', '/berita/'.$article->slug];
 }

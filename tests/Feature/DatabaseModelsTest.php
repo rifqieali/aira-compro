@@ -24,7 +24,8 @@ test('active scope returns only active packages ordered by sort_order', function
 });
 
 test('settings current() returns the singleton row with id 1', function () {
-    expect(IspPackageSetting::current()->id)->toBe(1);
+    expect(IspPackageSetting::current()->id)->toBe(1)
+        ->and(IspPackageSetting::current()->service_area_text)->toBe('Kecamatan Banjarsari, Kabupaten Lebak, Banten');
 
     IspPackageSetting::current()->update(['tax_notice' => 'Diubah']);
 
