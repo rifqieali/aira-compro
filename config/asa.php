@@ -19,4 +19,9 @@ return [
     'instagram' => '@airasagaraabadi',
     'hours' => 'Senin s.d. Jumat, 08.00 - 17.00 WIB',
     'service_area_short' => 'Kec. Banjarsari, Kab. Lebak',
+
+    'admin' => [
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
 ];

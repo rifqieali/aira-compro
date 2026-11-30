@@ -2,16 +2,27 @@
 
 namespace App\Enums;
 
-enum ArticleStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum ArticleStatus: string implements HasColor, HasLabel
 {
     case Draft = 'draft';
     case Published = 'published';
 
-    public function label(): string
+    public function getLabel(): string
     {
         return match ($this) {
             self::Draft => 'Draf',
             self::Published => 'Terbit',
+        };
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::Draft => 'warning',
+            self::Published => 'success',
         };
     }
 }

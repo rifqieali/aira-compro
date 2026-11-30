@@ -16,6 +16,15 @@ class Article extends Model
     /** @use HasFactory<ArticleFactory> */
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        static::saving(function (Article $article) {
+            if ($article->status === ArticleStatus::Published && $article->published_at === null) {
+                $article->published_at = now();
+            }
+        });
+    }
+
     /**
      * @return array<string, string>
      */
