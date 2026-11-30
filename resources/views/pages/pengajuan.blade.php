@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Formulir Pengajuan')
+@section('description', 'Ajukan kerja sama penyediaan ISP atau daftar pemasangan Wifi melalui formulir resmi PT Aira Sagara Abadi.')
 
 @php
     $tabs = ['mitra' => '(a) Kerja Sama Penyediaan ISP', 'warga' => '(b) Pendaftaran / Pemasangan Warga'];

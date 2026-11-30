@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Berita dan Artikel')
+@section('description', 'Berita dan artikel PT Aira Sagara Abadi tentang kemitraan ISP, pengadaan perangkat, dan layanan dukungan TI.')
 
 @section('content')
     <section class="border-b border-border bg-surface">

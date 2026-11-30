@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Panduan Gaya')
+@section('description', 'Panduan komponen antarmuka untuk pengembangan situs PT Aira Sagara Abadi.')
 
 @section('content')
     <div class="container-site flex flex-col gap-12 py-12">

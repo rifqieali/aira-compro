@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan')
+@section('description', 'Tiga lini layanan PT Aira Sagara Abadi: kerja sama penyediaan ISP, pengadaan laptop dan komputer, serta IT outsourcing.')
 
 @php
     $services = [

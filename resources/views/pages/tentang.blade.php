@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tentang Perusahaan')
+@section('description', 'Profil PT Aira Sagara Abadi, identitas badan hukum, alamat kantor di Kabupaten Pandeglang, dan kontak resmi perusahaan.')
 
 @php
     $identity = [

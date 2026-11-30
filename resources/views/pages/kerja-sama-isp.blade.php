@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kerja Sama ISP')
+@section('description', 'Skema kemitraan penyediaan ISP, area layanan, dan daftar paket referensi Wifi Dukodu dari PT Aira Sagara Abadi bersama PT Trans Hybrid Communication.')
 
 @php
     $scheme = [

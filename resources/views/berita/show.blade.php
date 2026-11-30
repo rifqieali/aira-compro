@@ -1,6 +1,26 @@
 @extends('layouts.app')
 
 @section('title', $article->title)
+@section('description', \Illuminate\Support\Str::limit($article->excerpt, 160))
+@section('og_type', 'article')
+@if ($article->coverUrl())
+    @section('og_image', $article->coverUrl())
+@endif
+
+@section('meta')
+    <x-json-ld :data="array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => $article->title,
+        'description' => $article->excerpt,
+        'image' => $article->coverUrl(),
+        'datePublished' => $article->published_at->toIso8601String(),
+        'dateModified' => $article->updated_at->toIso8601String(),
+        'mainEntityOfPage' => url()->current(),
+        'author' => ['@type' => 'Organization', 'name' => config('asa.name')],
+        'publisher' => ['@type' => 'Organization', 'name' => config('asa.name')],
+    ])" />
+@endsection
 
 @section('content')
     <div class="container-site py-10 lg:py-14">

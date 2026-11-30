@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Terlalu Banyak Percobaan')
+@section('description', 'Terlalu banyak permintaan dalam waktu singkat. Silakan tunggu beberapa saat lalu coba lagi.')
 
 @section('content')
     <div class="container-site py-12 lg:py-20">

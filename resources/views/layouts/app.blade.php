@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@hasSection('title')@yield('title') | @endif{{ config('asa.name') }}</title>
+    <x-seo :title="trim($__env->yieldContent('title'))" :description="trim($__env->yieldContent('description'))" :image="trim($__env->yieldContent('og_image'))" :type="trim($__env->yieldContent('og_type', 'website'))" />
     @yield('meta')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
