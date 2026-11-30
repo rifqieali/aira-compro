@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IspPartnershipController;
+use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -20,3 +21,6 @@ Route::view('/tentang', 'pages.tentang')->name('tentang');
 Route::view('/layanan', 'pages.layanan')->name('layanan');
 
 Route::get('/kerja-sama-isp', IspPartnershipController::class)->name('kerja-sama-isp');
+
+Route::get('/pengajuan', [SubmissionController::class, 'create'])->name('pengajuan.create');
+Route::post('/pengajuan', [SubmissionController::class, 'store'])->middleware('throttle:submissions')->name('pengajuan.store');

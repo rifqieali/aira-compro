@@ -5,10 +5,8 @@
         {{ $label }}@if ($required) <span aria-hidden="true">*</span>@endif
     </label>
     {{ $slot }}
-    @if ($hint && ! $error)
+    @if ($hint)
         <p id="{{ $id }}-hint" class="text-xs text-ink-subtle">{{ $hint }}</p>
     @endif
-    @if ($error)
-        <p id="{{ $id }}-error" class="text-xs font-semibold text-danger">{{ $error }}</p>
-    @endif
+    <p id="{{ $id }}-error" class="text-xs font-semibold text-danger" @if (! $error) hidden @endif>{{ $error }}</p>
 </div>
