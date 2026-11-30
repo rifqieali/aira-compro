@@ -5,7 +5,6 @@ use App\Models\IspPackage;
 use App\Models\IspPackageSetting;
 use App\Models\Submission;
 use Database\Seeders\DatabaseSeeder;
-use Illuminate\Support\Carbon;
 
 test('published scope returns only live articles, newest first', function () {
     $old = Article::factory()->create(['published_at' => now()->subDays(3)]);
@@ -34,19 +33,19 @@ test('settings current() returns the singleton row with id 1', function () {
 });
 
 test('reference codes are sequential per year and restart on a new year', function () {
-    Carbon::setTestNow('2026-12-30 10:00:00');
+    $this->travelTo('2026-12-30 10:00:00');
     expect(Submission::createWithReference(['type' => 'isp_partnership', 'full_name' => 'A', 'phone' => '0812'])->reference_code)->toBe('#ASA-2026-001')
         ->and(Submission::createWithReference(['type' => 'isp_partnership', 'full_name' => 'B', 'phone' => '0812'])->reference_code)->toBe('#ASA-2026-002');
 
-    Carbon::setTestNow('2027-01-02 10:00:00');
+    $this->travelTo('2027-01-02 10:00:00');
     expect(Submission::generateReferenceCode())->toBe('#ASA-2027-001');
 
-    Carbon::setTestNow('2026-12-31 10:00:00');
+    $this->travelTo('2026-12-31 10:00:00');
     expect(Submission::generateReferenceCode())->toBe('#ASA-2026-003');
 });
 
 test('reference sequence keeps counting past 999', function () {
-    Carbon::setTestNow('2026-06-01');
+    $this->travelTo('2026-06-01');
     Submission::factory()->create(['reference_code' => '#ASA-2026-999']);
 
     expect(Submission::generateReferenceCode())->toBe('#ASA-2026-1000');
