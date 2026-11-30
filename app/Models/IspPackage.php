@@ -28,6 +28,14 @@ class IspPackage extends Model
     }
 
     /**
+     * Price before VAT, e.g. "Rp175.000".
+     */
+    public function formattedPrice(): string
+    {
+        return 'Rp'.number_format($this->price_idr, 0, ',', '.');
+    }
+
+    /**
      * @param  Builder<IspPackage>  $query
      */
     #[Scope]
